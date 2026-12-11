@@ -1,0 +1,28 @@
+[package]
+name = "tracememo-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "tracememo-native"
+path = "src/main.rs"
+
+[dependencies]
+tracememo-core = { path = "../tracememo-core" }
+tracememo-memory = { path = "../tracememo-memory" }
+tracememo-magpie = { path = "../tracememo-magpie" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+parking_lot.workspace = true
+tokio.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp"] }
+reqwest.workspace = true
+base64.workspace = true
+sha2.workspace = true
+regex = "1"
+resvg = "0.45"

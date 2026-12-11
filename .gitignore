@@ -1,0 +1,9 @@
+/target/
+/build*.log
+/dist/
+*.sqlite*
+*.redb*
+*.dpapi.json
+*.exe
+*.dll
+.env*

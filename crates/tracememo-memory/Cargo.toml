@@ -1,0 +1,19 @@
+[package]
+name = "tracememo-memory"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tracememo-core = { path = "../tracememo-core" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+parking_lot.workspace = true
+redb.workspace = true
+moka.workspace = true
+sha2.workspace = true
+chrono.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true

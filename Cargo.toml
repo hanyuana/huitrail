@@ -1,0 +1,52 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/tracememo-core",
+  "crates/tracememo-memory",
+  "crates/tracememo-magpie",
+  "crates/tracememo-native",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+parking_lot = "0.12"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tokio = { version = "1.42", features = ["rt-multi-thread", "macros", "sync", "time", "process", "fs"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls"] }
+redb = "2.4"
+moka = { version = "0.12", features = ["sync"] }
+libloading = "0.8"
+ruzstd = "0.7"
+aes = "0.8"
+cbc = "0.1"
+cfb-mode = "0.8"
+cipher = { version = "0.4", features = ["block-padding"] }
+hmac = "0.12"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+md-5 = "0.10"
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5.0"
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Threading",
+  "Win32_Security_Cryptography",
+  "Win32_System_Memory",
+] }
+
+[profile.release]
+opt-level = "s"
+strip = true
+panic = "abort"
